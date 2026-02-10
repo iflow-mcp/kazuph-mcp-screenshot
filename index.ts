@@ -31,7 +31,7 @@ const ScreenshotArgsSchema = z.object({
 });
 
 const ToolInputSchema = ToolSchema.shape.inputSchema;
-type ToolInput = z.infer<typeof ToolInputSchema>;
+type ToolInput = any;
 
 // Environment variable type definition
 const API_CONFIG = {
@@ -167,7 +167,7 @@ async function performOCR(
 		}
 
 		// Remove <br> tags
-		const content = response.data.content.replace(/<br\s*\/?>/g, "");
+		const content = response.data.content.replace(/<br\s*\/>/g, "");
 		return content;
 	} catch (error) {
 		console.error("OCR API error, falling back to Tesseract.js:", error);
